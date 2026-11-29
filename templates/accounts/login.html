@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Entrar · ClinAi{% endblock %}
+{% block content %}
+<section class="login-layout" aria-labelledby="titulo-login">
+  <aside class="welcome-panel">
+    <div class="welcome-content">
+      <span class="eyebrow"><span></span> SEU ESPAÇO DE CUIDADO</span>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="care-symbol"><span>+</span></div>
+        <span class="sparkle sparkle-one">✳</span>
+        <span class="sparkle sparkle-two">✦</span>
+      </div>
+      <h1>Seu cuidado<br>começa aqui.</h1>
+      <p>Entre para organizar sua jornada e se conectar com quem cuida de você.</p>
+      <div class="trust-line"><span class="shield-icon" aria-hidden="true">✓</span><span>Acesso seguro e pessoal</span></div>
+    </div>
+    <div class="panel-decoration" aria-hidden="true"></div>
+  </aside>
+
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="mobile-welcome-mark" aria-hidden="true"><span>+</span></div>
+      <span class="eyebrow form-eyebrow">BEM-VINDA(O) DE VOLTA</span>
+      <h2 id="titulo-login">Acesse sua conta</h2>
+      <p class="form-intro">Informe seus dados para continuar.</p>
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-error" role="alert">
+          <span class="alert-icon" aria-hidden="true">!</span>
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'accounts:login' %}" class="login-form">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">E-mail</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="{{ form.password.id_for_label }}">Senha</label>
+          </div>
+          {{ form.password }}
+          {% for error in form.password.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.tipo.id_for_label }}">Quero acessar como</label>
+          {{ form.tipo }}
+          {% for error in form.tipo.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        </div>
+
+        <button class="submit-button" type="submit">
+          <span>Entrar</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="privacy-note"><span aria-hidden="true">◈</span> Seus dados são tratados com cuidado e privacidade.</div>
+      <p class="account-help">Não consegue acessar? Procure a equipe responsável pelo projeto para revisar seu cadastro.</p>
+    </div>
+  </section>
+</section>
+{% endblock %}

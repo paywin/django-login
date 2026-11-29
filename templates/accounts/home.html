@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Acesso confirmado · ClinAi{% endblock %}
+{% block content %}
+<section class="result-layout" aria-labelledby="titulo-sucesso">
+  <div class="result-card">
+    <div class="success-mark" aria-hidden="true"><span>✓</span></div>
+    <span class="eyebrow form-eyebrow">ACESSO CONFIRMADO</span>
+    <h1 id="titulo-sucesso">Olá, {{ request.user.first_name|default:request.user.email }}.</h1>
+    <p class="result-intro">Sua conta ClinAi foi autenticada. Os dados abaixo foram consultados no banco de dados.</p>
+
+    <dl class="account-details">
+      <div><dt>E-mail</dt><dd>{{ request.user.email }}</dd></div>
+      <div><dt>Perfil de acesso</dt><dd>{{ perfil.get_tipo_display }}</dd></div>
+      <div><dt>Conta criada em</dt><dd>{{ request.user.date_joined|date:"d/m/Y" }}</dd></div>
+      <div><dt>Último acesso registrado</dt><dd>{{ request.user.last_login|date:"d/m/Y H:i"|default:"Este é o primeiro acesso" }}</dd></div>
+    </dl>
+
+    <div class="database-note"><span class="database-icon" aria-hidden="true">✓</span><span>Credenciais conferidas e sessão registrada pelo Django.</span></div>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}
+      <button class="secondary-button" type="submit">Sair da conta <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

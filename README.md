@@ -48,4 +48,3 @@ static/css/           Estilos responsivos da ClinAi
 ## Entrega individual
 
 Consulte [`docs/ENTREGA_INDIVIDUAL.md`](docs/ENTREGA_INDIVIDUAL.md) para a descrição da tela, dados consultados e locais destinados às capturas de evidência.
-
